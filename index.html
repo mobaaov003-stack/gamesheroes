@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HeroSlot</title>
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <p id="status">Menghubungkan ke HeroSlot...</p>
+
+  <script>
+    async function redirect() {
+      const status = document.getElementById("status");
+
+      try {
+        const response = await fetch(
+          "./heroslot-url.json?t=" + Date.now(),
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          throw new Error("Gagal membaca konfigurasi GitHub");
+        }
+
+        const config = await response.json();
+        const website = new URL(config.website);
+
+        if (website.protocol !== "https:") {
+          throw new Error("Alamat website tidak valid");
+        }
+
+        status.textContent = "Mengalihkan ke HeroSlot...";
+        window.location.replace(website.href);
+
+      } catch (error) {
+        status.textContent =
+          "Website sementara tidak dapat diakses. Silakan coba lagi.";
+        console.error(error);
+      }
+    }
+
+    redirect();
+  </script>
+</body>
+</html>
